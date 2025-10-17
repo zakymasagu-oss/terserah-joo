@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lirik dengan Delay</title>
+    <style>
+        body {
+            font-family: monospace;
+            background-color: #000;
+            color: #fff;
+            white-space: pre-wrap; /* Menjaga spasi dan baris baru */
+        }
+    </style>
+</head>
+<body>
+
+<div id="lyric-container"></div>
+
+<script>
+    const lyrics = [
+        ["wee b pstii kuaa mo jdi gacoan ini ndaa? ", 0.09],
+        ["dari ni doi jga smpang² gara² ni gacoan ", 0.09],
+        ["b pasti kua bkng cmn b wacana bgtuu ", 0.10],
+        ["sma dng apa stww ee ", 0.08],
+        ["klo nda jdii kta smo pke ini doi auuaa ", 0.09],
+        ["apalgi yg jaga b wacana itu eee ", 0.09],
+        ["ajng bbi kucing kuda itu nama² hewan muakkkk gw muakkk ", 0.08],
+        ["CUKIIIIIIIIIIIIIIIIIIIIIIIII\n", 0.10]
+    ];
+
+    const lyricContainer = document.getElementById('lyric-container');
+
+    async function printWithDelay(text, delay) {
+        for (const char of text) {
+            lyricContainer.textContent += char;
+            await new Promise(resolve => setTimeout(resolve, delay * 1000));
+        }
+    }
+
+    async function runLyrics() {
+        for (const [line, delay] of lyrics) {
+            await printWithDelay(line, delay);
+            await new Promise(resolve => setTimeout(resolve, 1000)); // Delay antar baris
+        }
+    }
+
+    runLyrics();
+</script>
+
+<
